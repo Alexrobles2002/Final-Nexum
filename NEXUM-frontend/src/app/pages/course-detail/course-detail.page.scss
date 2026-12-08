@@ -1,0 +1,1433 @@
+:host {
+  display: block;
+}
+
+.course-page {
+  min-height: calc(100vh - 76px);
+  padding: 32px clamp(18px, 6vw, 88px) 72px;
+}
+
+.course-wrap {
+  margin: 0 auto;
+  max-width: 1260px;
+}
+
+.back-link {
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 650;
+  gap: 9px;
+  margin: 0 0 22px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--green);
+}
+
+.course-hero {
+  align-items: center;
+  background: var(--soft-green);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 270px);
+  padding: clamp(24px, 5vw, 58px);
+}
+
+.eyebrow {
+  align-items: center;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 800;
+  gap: 8px;
+  letter-spacing: 1.3px;
+}
+
+.eyebrow-dot {
+  background: var(--green);
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+}
+
+.course-hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: -2.3px;
+  line-height: 1.04;
+  margin: 14px 0;
+  max-width: 750px;
+  overflow-wrap: anywhere;
+}
+
+.course-hero h1 span,
+.curriculum-heading h2 span {
+  color: var(--green);
+}
+
+.course-hero-copy > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 670px;
+}
+
+.course-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.course-facts span {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 7px 11px;
+}
+
+.course-action-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(30, 47, 36, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+}
+
+.action-kicker,
+.section-kicker {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.course-action-card > strong {
+  font-size: 27px;
+  letter-spacing: -0.8px;
+}
+
+.enroll-button {
+  gap: 8px;
+  margin-top: 5px;
+  width: 100%;
+}
+
+.enrolled-label {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 750;
+  margin-top: 5px;
+}
+
+.admin-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.action-feedback {
+  background: var(--soft-green);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 15px 0;
+  padding: 12px 15px;
+}
+
+.action-error {
+  background: var(--soft-green);
+  color: var(--danger);
+}
+
+.curriculum {
+  margin-top: 56px;
+}
+
+.curriculum-heading {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.curriculum-heading h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -1.1px;
+  margin: 8px 0;
+}
+
+.curriculum-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.empty-curriculum,
+.course-state {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.empty-curriculum > span,
+.state-mark,
+.viewer-mark {
+  align-items: center;
+  background: var(--soft-green);
+  border-radius: 50%;
+  color: var(--green);
+  display: flex;
+  font-size: 22px;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.empty-curriculum h3 {
+  font-size: 19px;
+  margin: 15px 0 6px;
+}
+
+.empty-curriculum p,
+.course-state p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+
+.curriculum-grid {
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
+}
+
+.module-list {
+  display: grid;
+  gap: 13px;
+}
+
+.module-card,
+.lesson-viewer,
+.inline-editor {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 19px;
+}
+
+.module-topline {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.module-number {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.module-card h3 {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+  margin: 10px 0 0;
+}
+
+.module-description {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 7px 0 0;
+}
+
+.small-action {
+  background: var(--soft-green);
+  border: 0;
+  border-radius: 7px;
+  color: var(--green-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  padding: 7px 9px;
+}
+
+.lesson-list {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  padding-top: 9px;
+}
+
+.lesson-row {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  padding: 10px 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.lesson-row:hover:not(:disabled),
+.lesson-row.selected {
+  background: var(--soft-green);
+}
+
+.lesson-row:disabled {
+  cursor: not-allowed;
+  opacity: 0.74;
+}
+
+.lesson-icon {
+  align-items: center;
+  background: var(--soft-green);
+  border-radius: 50%;
+  color: var(--green);
+  display: flex;
+  flex: 0 0 27px;
+  font-size: 11px;
+  height: 27px;
+  justify-content: center;
+}
+
+.lesson-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lesson-copy strong {
+  font-size: 11px;
+}
+
+.lesson-copy small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.lock-mark {
+  color: var(--muted);
+}
+
+.lesson-complete {
+  align-items: center;
+  background: var(--soft-green);
+  border-radius: 50%;
+  color: var(--muted);
+  display: flex;
+  flex: 0 0 23px;
+  font-size: 11px;
+  height: 23px;
+  justify-content: center;
+}
+
+.no-lessons {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 9px 0 2px;
+}
+
+.lesson-viewer {
+  min-height: 285px;
+  position: sticky;
+  top: 98px;
+}
+
+.lesson-viewer h3 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  margin: 11px 0;
+}
+
+.viewer-duration {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lesson-content,
+.lesson-viewer > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.viewer-placeholder {
+  background: var(--soft-green);
+  border-radius: 9px;
+  padding: 14px;
+}
+
+.payment-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.video-link {
+  color: var(--green);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 750;
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.video-link:hover {
+  text-decoration: underline;
+}
+
+.complete-button {
+  font-size: 11px;
+  margin-top: 14px;
+  min-height: 40px;
+}
+
+.course-state {
+  margin-top: 30px;
+}
+
+.error-state .state-mark {
+  background: var(--soft-green);
+  color: var(--danger);
+}
+
+.error-state h1 {
+  font-size: 22px;
+  margin: 14px 0 6px;
+}
+
+.inline-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.inline-editor label,
+.module-modal > label {
+  color: var(--ink);
+  display: grid;
+  font-size: 10px;
+  font-weight: 700;
+  gap: 5px;
+}
+
+.inline-editor input,
+.inline-editor textarea,
+.inline-editor select,
+.module-modal input,
+.module-modal textarea {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  outline: none;
+  padding: 9px;
+  width: 100%;
+}
+
+.inline-editor textarea,
+.module-modal textarea {
+  resize: vertical;
+}
+
+.editor-title {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.close-editor {
+  align-items: center;
+  background: var(--soft-green);
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  font-size: 17px;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.form-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-row label {
+  color: var(--ink);
+  display: grid;
+  font-size: 10px;
+  font-weight: 700;
+  gap: 5px;
+}
+
+.modal-backdrop {
+  align-items: center;
+  background: rgba(24, 34, 28, 0.52);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px;
+  position: fixed;
+  z-index: 30;
+}
+
+.module-modal {
+  background: var(--paper);
+  border-radius: 15px;
+  display: grid;
+  gap: 14px;
+  max-width: 480px;
+  padding: 22px;
+  width: 100%;
+}
+
+.module-modal h2 {
+  font-size: 21px;
+  margin: 4px 0 0;
+}
+
+.modal-actions {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  padding-top: 14px;
+}
+
+.button-quiet {
+  background: var(--soft-green);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .course-page {
+    padding: 22px 15px 48px;
+  }
+
+  .course-hero {
+    gap: 20px;
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .course-action-card {
+    max-width: none;
+  }
+
+  .curriculum {
+    margin-top: 38px;
+  }
+
+  .curriculum-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .curriculum-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-viewer {
+    position: static;
+  }
+}
+
+.course-cover-hero{aspect-ratio:16/9;max-height:420px;overflow:hidden;border:1px solid var(--line);border-radius:20px;margin-top:28px;background:var(--soft-green)}.cover-fallback{font-size:80px;color:var(--violet)}
+
+
+/* =====================================================
+   NEXUM - REDISEÑO DE INFORMACIÓN DEL CURSO
+   MÓDULOS, LECCIONES Y FORMULARIOS
+   ===================================================== */
+
+:host {
+  --course-field: #f1f5fc;
+  --course-border: #b9c9df;
+  --course-purple-bg: #ede9fe;
+  --course-purple-text: #6d28d9;
+  --course-blue-bg: #dbeafe;
+  --course-blue-text: #1d4ed8;
+  --course-success-bg: #dcfce7;
+  --course-success-text: #166534;
+  --course-focus: rgba(37, 99, 235, 0.18);
+  --course-shadow: rgba(23, 37, 84, 0.10);
+}
+
+/* MODO OSCURO */
+
+:host-context([data-theme='dark']) {
+  --course-field: #0f1c32;
+  --course-border: #48617f;
+  --course-purple-bg: #30254e;
+  --course-purple-text: #c4b5fd;
+  --course-blue-bg: #203b65;
+  --course-blue-text: #93c5fd;
+  --course-success-bg: #123c30;
+  --course-success-text: #86efac;
+  --course-focus: rgba(96, 165, 250, 0.22);
+  --course-shadow: rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   FONDO GENERAL DE LA PÁGINA
+   ========================================= */
+
+.course-page {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.course-wrap {
+  max-width: 1380px;
+}
+
+/* VOLVER AL CATÁLOGO */
+
+.back-link {
+  background: var(--surface);
+  border: 1px solid var(--course-border);
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-size: 13px;
+  color: var(--ink);
+  transition: 180ms ease;
+}
+
+.back-link:hover {
+  background: var(--course-blue-bg);
+  color: var(--course-blue-text);
+  border-color: var(--green);
+}
+
+/* =========================================
+   INFORMACIÓN PRINCIPAL DEL CURSO
+   ========================================= */
+
+.course-hero {
+  background: linear-gradient(
+    135deg,
+    var(--surface),
+    var(--course-blue-bg)
+  );
+  border: 1px solid var(--course-border);
+  border-radius: 24px;
+  box-shadow: 0 12px 35px var(--course-shadow);
+}
+
+.course-hero h1 {
+  color: var(--ink);
+}
+
+.course-hero-copy > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.eyebrow {
+  color: var(--course-blue-text);
+  font-size: 12px;
+}
+
+.course-facts {
+  gap: 10px;
+}
+
+.course-facts span {
+  background: var(--surface);
+  border: 1px solid var(--course-border);
+  color: var(--ink);
+  font-size: 12px;
+  padding: 9px 14px;
+  border-radius: 9px;
+}
+
+.course-action-card {
+  background: var(--surface);
+  border: 1px solid var(--course-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 25px var(--course-shadow);
+}
+
+.action-kicker,
+.section-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.admin-note {
+  background: var(--course-purple-bg);
+  color: var(--course-purple-text);
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 14px;
+  border-radius: 10px;
+  border-left: 4px solid #7c3aed;
+}
+
+.enrolled-label {
+  background: var(--course-success-bg);
+  color: var(--course-success-text);
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* =========================================
+   ENCABEZADO DE CONTENIDO DEL CURSO
+   ========================================= */
+
+.curriculum-heading {
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.curriculum-heading h2 {
+  color: var(--ink);
+}
+
+.curriculum-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* BOTÓN AÑADIR MÓDULO */
+
+.curriculum-heading .button-lime {
+  background: linear-gradient(
+    135deg,
+    #4f46e5,
+    #7c3aed
+  );
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 18px rgba(109, 40, 217, 0.22);
+  transition: 180ms ease;
+}
+
+.curriculum-heading .button-lime:hover:not(:disabled) {
+  background: #5b21b6;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.3);
+}
+
+/* =========================================
+   TARJETAS DE MÓDULOS
+   ========================================= */
+
+.curriculum-grid {
+  gap: 24px;
+}
+
+.module-list {
+  gap: 20px;
+}
+
+.module-card {
+  background: var(--surface);
+  border: 1px solid var(--course-border);
+  border-top: 4px solid #6366f1;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 5px 18px var(--course-shadow);
+  transition: border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.module-card:hover {
+  border-color: var(--green);
+  border-top-color: #7c3aed;
+  box-shadow: 0 8px 25px var(--course-shadow);
+}
+
+.module-topline {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.module-number {
+  background: var(--course-purple-bg);
+  color: var(--course-purple-text);
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.module-card h3 {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 16px 0 8px;
+}
+
+.module-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* BOTÓN AÑADIR LECCIÓN */
+
+.small-action {
+  background: var(--course-blue-bg);
+  color: var(--course-blue-text);
+  border: 1px solid var(--course-border);
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 750;
+  min-height: 38px;
+  transition: 180ms ease;
+}
+
+.small-action:hover:not(:disabled) {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   LISTADO DE LECCIONES
+   ========================================= */
+
+.lesson-list {
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 15px;
+}
+
+.lesson-row {
+  background: var(--course-field);
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: var(--ink);
+  min-height: 62px;
+  padding: 12px;
+  gap: 13px;
+  transition: 180ms ease;
+}
+
+.lesson-row:hover:not(:disabled) {
+  background: var(--course-blue-bg);
+  border-color: var(--green);
+  transform: translateX(3px);
+}
+
+.lesson-row.selected {
+  background: var(--course-blue-bg);
+  border: 1px solid var(--green);
+  border-left: 4px solid #2563eb;
+}
+
+.lesson-icon {
+  background: var(--course-blue-bg);
+  color: var(--course-blue-text);
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  font-size: 16px;
+}
+
+.lesson-copy strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lesson-copy small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lesson-complete {
+  background: var(--course-success-bg);
+  color: var(--course-success-text);
+  flex: 0 0 30px;
+  height: 30px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.no-lessons {
+  background: var(--course-field);
+  color: var(--muted);
+  border: 1px dashed var(--course-border);
+  border-radius: 10px;
+  padding: 17px;
+  font-size: 13px;
+}
+
+/* =========================================
+   VISTA PREVIA DE LA LECCIÓN
+   ========================================= */
+
+.lesson-viewer {
+  background: var(--surface);
+  border: 1px solid var(--course-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px var(--course-shadow);
+  padding: 26px;
+  min-width: 0;
+}
+
+.lesson-viewer h3 {
+  color: var(--ink);
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+.lesson-viewer > p,
+.lesson-content {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.viewer-mark {
+  background: var(--course-purple-bg);
+  color: var(--course-purple-text);
+  border-radius: 15px;
+  width: 55px;
+  height: 55px;
+  font-size: 26px;
+}
+
+.viewer-duration {
+  display: inline-block;
+  background: var(--course-blue-bg);
+  color: var(--course-blue-text);
+  border-radius: 7px;
+  padding: 7px 11px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.viewer-placeholder {
+  background: var(--course-field);
+  border: 1px dashed var(--course-border);
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.lesson-viewer .text-link,
+.lesson-viewer .video-link {
+  color: var(--course-blue-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* =========================================
+   VENTANA EMERGENTE NUEVO MÓDULO
+   ========================================= */
+
+.modal-backdrop {
+  background: rgba(7, 15, 35, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 24px;
+}
+
+.module-modal {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--course-border);
+  border-radius: 23px;
+  box-shadow: 0 25px 85px rgba(0, 0, 0, 0.35);
+  max-width: 620px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 28px;
+  gap: 22px;
+  animation: courseEditorEntry 220ms ease-out;
+}
+
+@keyframes courseEditorEntry {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   FORMULARIO NUEVA LECCIÓN
+   ========================================= */
+
+.inline-editor {
+  background: var(--surface);
+  border: 1px solid var(--course-border);
+  border-top: 4px solid #7c3aed;
+  border-radius: 20px;
+  padding: 26px;
+  gap: 22px;
+  box-shadow: 0 10px 30px var(--course-shadow);
+  scroll-margin-top: 115px;
+  animation: courseEditorEntry 220ms ease-out;
+}
+
+/* ENCABEZADO DE AMBOS FORMULARIOS */
+
+.module-modal .editor-title,
+.inline-editor .editor-title {
+  background: linear-gradient(
+    135deg,
+    var(--course-purple-bg),
+    var(--surface)
+  );
+  border: 1px solid var(--course-border);
+  border-radius: 14px;
+  padding: 18px;
+  gap: 15px;
+}
+
+.editor-title .section-kicker {
+  color: var(--course-purple-text);
+  font-size: 11px;
+}
+
+.module-modal h2,
+.inline-editor .editor-title strong {
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+/* BOTÓN CERRAR */
+
+.close-editor {
+  background: var(--surface);
+  color: var(--danger);
+  border: 1px solid var(--danger-line);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  font-size: 22px;
+  transition: 180ms ease;
+}
+
+.close-editor:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+  transform: scale(1.05);
+}
+
+/* =========================================
+   ETIQUETAS DE LOS CAMPOS
+   ========================================= */
+
+.inline-editor label,
+.module-modal > label,
+.inline-editor .form-row label {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  gap: 8px;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.form-row {
+  gap: 18px;
+}
+
+/* =========================================
+   CAMPOS DE LOS FORMULARIOS
+   ========================================= */
+
+.inline-editor input,
+.inline-editor textarea,
+.inline-editor select,
+.module-modal input,
+.module-modal textarea {
+  background: var(--course-field);
+  color: var(--ink);
+  border: 1px solid var(--course-border);
+  border-radius: 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 15px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  outline: none;
+  transition: 180ms ease;
+}
+
+.inline-editor input:hover,
+.inline-editor textarea:hover,
+.inline-editor select:hover,
+.module-modal input:hover,
+.module-modal textarea:hover {
+  border-color: var(--green);
+}
+
+.inline-editor input:focus,
+.inline-editor textarea:focus,
+.inline-editor select:focus,
+.module-modal input:focus,
+.module-modal textarea:focus {
+  background: var(--surface);
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px var(--course-focus);
+}
+
+.inline-editor textarea,
+.module-modal textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.inline-editor select {
+  cursor: pointer;
+}
+
+.inline-editor select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* TEXTOS DE EJEMPLO */
+
+.inline-editor input::placeholder,
+.inline-editor textarea::placeholder,
+.module-modal input::placeholder,
+.module-modal textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* CAMPOS INCORRECTOS */
+
+.inline-editor .ng-invalid.ng-touched,
+.module-modal .ng-invalid.ng-touched {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* =========================================
+   MENSAJE INFORMATIVO SOBRE VIDEOS Y PDF
+   ========================================= */
+
+.inline-editor > p {
+  background: var(--course-blue-bg);
+  color: var(--course-blue-text);
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 16px 18px;
+  margin: 0;
+}
+
+.inline-editor > p::before {
+  content: 'ℹ ';
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* =========================================
+   BOTONES GUARDAR Y CREAR - VERDE
+   ========================================= */
+
+.inline-editor button[type='submit'],
+.module-modal button[type='submit'] {
+  background: linear-gradient(
+    135deg,
+    #15803d,
+    #047857
+  );
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 750;
+  box-shadow: 0 5px 15px rgba(21, 128, 61, 0.23);
+  transition: 180ms ease;
+}
+
+.inline-editor button[type='submit']::before,
+.module-modal button[type='submit']::before {
+  content: '✓';
+  margin-right: 9px;
+  font-size: 18px;
+}
+
+.inline-editor button[type='submit']:hover:not(:disabled),
+.module-modal button[type='submit']:hover:not(:disabled) {
+  background: #166534;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.3);
+}
+
+/* =========================================
+   BOTÓN CANCELAR
+   ========================================= */
+
+.modal-actions {
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.module-modal .button-quiet {
+  background: var(--course-field);
+  color: var(--ink);
+  border: 1px solid var(--course-border);
+  border-radius: 11px;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 14px;
+  transition: 180ms ease;
+}
+
+.module-modal .button-quiet:hover:not(:disabled) {
+  background: var(--course-blue-bg);
+  border-color: var(--green);
+}
+
+/* =========================================
+   BOTONES ELIMINAR Y MODIFICAR
+   Para acciones que utilicen estas clases
+   ========================================= */
+
+.course-page .danger-action,
+.course-page button[aria-label^='Eliminar'] {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-line);
+  border-radius: 9px;
+  padding: 10px 14px;
+  transition: 180ms ease;
+}
+
+.course-page .danger-action:hover:not(:disabled),
+.course-page button[aria-label^='Eliminar']:hover:not(:disabled) {
+  background: #be123c;
+  color: #ffffff;
+  border-color: #be123c;
+}
+
+.course-page button[aria-label^='Editar'],
+.course-page button[aria-label^='Modificar'] {
+  background: var(--course-blue-bg);
+  color: var(--course-blue-text);
+  border: 1px solid var(--course-border);
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+
+.course-page button[aria-label^='Editar']:hover:not(:disabled),
+.course-page button[aria-label^='Modificar']:hover:not(:disabled) {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* =========================================
+   MENSAJES DE CONFIRMACIÓN Y ERROR
+   ========================================= */
+
+.action-feedback {
+  background: var(--course-success-bg);
+  color: var(--course-success-text);
+  border-left: 4px solid #16a34a;
+  border-radius: 10px;
+  padding: 15px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.action-feedback.action-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-left-color: #dc2626;
+}
+
+/* =========================================
+   INTERACTIVIDAD Y ACCESIBILIDAD
+   ========================================= */
+
+.course-page button:not(:disabled) {
+  cursor: pointer;
+}
+
+.course-page button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.course-page button:focus-visible,
+.course-page a:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.course-page button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* BARRAS DE DESPLAZAMIENTO */
+
+.module-modal {
+  scrollbar-width: thin;
+  scrollbar-color: var(--course-border) transparent;
+}
+
+/* =========================================
+   ADAPTACIÓN A CELULARES Y TABLETS
+   ========================================= */
+
+@media (max-width: 760px) {
+
+  .course-hero {
+    padding: 24px;
+    border-radius: 18px;
+  }
+
+  .curriculum-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .module-card,
+  .lesson-viewer,
+  .inline-editor {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .curriculum-heading .button-lime {
+    width: 100%;
+  }
+
+  .lesson-viewer {
+    position: static;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .module-modal {
+    padding: 18px;
+    border-radius: 18px;
+    max-height: 94dvh;
+  }
+
+  .module-modal .editor-title,
+  .inline-editor .editor-title {
+    padding: 14px;
+  }
+
+  .inline-editor input,
+  .inline-editor textarea,
+  .inline-editor select,
+  .module-modal input,
+  .module-modal textarea {
+    font-size: 16px;
+  }
+
+  .modal-actions > button {
+    flex: 1;
+    padding: 12px;
+  }
+
+  .lesson-copy strong {
+    font-size: 13px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .module-modal,
+  .inline-editor {
+    animation: none;
+  }
+
+  .course-page button,
+  .module-card {
+    transition: none;
+  }
+
+  .course-page button:hover,
+  .course-page button:active {
+    transform: none;
+  }
+
+}
+
+/* FIN - REDISEÑO DE INFORMACIÓN DEL CURSO */

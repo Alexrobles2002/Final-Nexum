@@ -1,0 +1,6 @@
+target/
+.local/
+uploads/
+.git/
+.vscode/
+*.log

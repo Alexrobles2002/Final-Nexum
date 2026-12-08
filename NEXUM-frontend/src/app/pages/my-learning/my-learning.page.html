@@ -1,0 +1,62 @@
+<section class="learning-page">
+  <div class="learning-wrap">
+    <header class="learning-heading">
+      <div><span class="eyebrow">✦ TU ESPACIO DE APRENDIZAJE</span><h1>Mis <span>aprendizajes.</span></h1><p>Tu próxima gran habilidad comienza con un pequeño avance.</p></div>
+      <a class="explore-link" routerLink="/catalog">Explorar cursos <span aria-hidden="true">↗</span></a>
+    </header>
+    @if (loading()) {
+      <div class="learning-state" role="status">Cargando tus cursos…</div>
+    } @else if (errorMessage()) {
+      <div class="learning-state error-state" role="alert"><h2>No pudimos cargar tus cursos</h2><p>{{ errorMessage() }}</p><button type="button" class="primary-action" (click)="loadCourses()">Volver a intentar</button></div>
+    } @else if (learningCourses().length === 0) {
+      <div class="learning-state"><h2>Tu próxima aventura empieza aquí</h2><p>Aún no tienes cursos inscritos. Explora el catálogo y elige qué quieres aprender.</p><a class="primary-action" routerLink="/catalog">Encontrar un curso →</a></div>
+    } @else {
+      <div class="stats-grid" aria-label="Resumen de aprendizaje">
+        <div class="stat-card"><span class="stat-icon">▤</span><strong>{{ learningCourses().length }}</strong><span>Cursos inscritos</span></div>
+        <div class="stat-card"><span class="stat-icon">◉</span><strong>{{ inProgressCourses() }}</strong><span>En progreso</span></div>
+        <div class="stat-card"><span class="stat-icon">◷</span><strong>{{ notStartedCourses() }}</strong><span>Sin iniciar</span></div>
+        <div class="stat-card"><span class="stat-icon">✓</span><strong>{{ completedCourses() }}</strong><span>Completados</span></div>
+      </div>
+      @if (featuredCourse(); as featured) {
+        <section class="featured" aria-label="Curso para continuar">
+          <div class="featured-copy"><span class="eyebrow">✦ CONTINÚA DONDE TE QUEDASTE</span><h2>{{ featured.course.titulo }}</h2><p>{{ featured.course.descripcion || 'Cada lección te acerca a tu meta.' }}</p>
+            <div class="progress-caption"><span>Tu progreso</span><strong>{{ progress(featured) | number:'1.0-0' }}%</strong></div>
+            <div class="progress-track" role="progressbar" [attr.aria-valuenow]="progress(featured)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progreso de ' + featured.course.titulo"><span [style.width.%]="progress(featured)"></span></div>
+            <a class="primary-action" [routerLink]="['/courses', featured.course.id]">Continuar aprendiendo <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="featured-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="visual-core">{{ artKind(featured) === 'network' ? '◎' : artKind(featured) === 'style' ? '✳' : artKind(featured) === 'web' ? '⌘' : '〈/〉' }}</div><span class="visual-chip">NEXUM LEARNING</span></div>
+        </section>
+      }
+      <section class="courses-section">
+        <div class="section-title"><div><span class="eyebrow">TU BIBLIOTECA</span><h2>Todos mis cursos <span>({{ learningCourses().length }})</span></h2></div></div>
+        <div class="filter-row" role="group" aria-label="Filtrar cursos">
+          <button type="button" [class.active]="selectedFilter() === 'all'" [attr.aria-pressed]="selectedFilter() === 'all'" (click)="selectedFilter.set('all')">Todos</button>
+          <button type="button" [class.active]="selectedFilter() === 'progress'" [attr.aria-pressed]="selectedFilter() === 'progress'" (click)="selectedFilter.set('progress')">En progreso <span>{{ inProgressCourses() }}</span></button>
+          <button type="button" [class.active]="selectedFilter() === 'new'" [attr.aria-pressed]="selectedFilter() === 'new'" (click)="selectedFilter.set('new')">Sin iniciar <span>{{ notStartedCourses() }}</span></button>
+          <button type="button" [class.active]="selectedFilter() === 'done'" [attr.aria-pressed]="selectedFilter() === 'done'" (click)="selectedFilter.set('done')">Completados <span>{{ completedCourses() }}</span></button>
+        </div>
+        @if (filteredCourses().length === 0) { <div class="filter-empty">No hay cursos en esta categoría por ahora.</div> }
+        <div class="learning-grid">
+          @for (item of filteredCourses(); track item.enrollment.id) {
+            <article class="learning-card">
+              <div class="learning-art" [class]="'learning-art art-' + artKind(item)">
+                <span class="art-category">{{ item.course.nivel || 'NEXUM LEARNING' }}</span>
+                <div class="art-grid" aria-hidden="true"></div><div class="art-glow" aria-hidden="true"></div>
+                <strong aria-hidden="true">{{ artKind(item) === 'network' ? '◎' : artKind(item) === 'style' ? '✳' : artKind(item) === 'web' ? '⌘' : artKind(item) === 'code' ? '〈/〉' : '✦' }}</strong>
+                <span class="art-brand">NEXUM / ACADEMY</span>
+              </div>
+              <div class="learning-card-body">
+                <div class="card-meta"><span class="status-pill">{{ progress(item) >= 100 ? 'Completado' : progress(item) > 0 ? 'En progreso' : 'Sin iniciar' }}</span><span>{{ item.enrollment.fechaInscripcion | date:'mediumDate' }}</span></div>
+                <h3>{{ item.course.titulo }}</h3><p>{{ item.course.descripcion || item.course.recomendadoPara || 'Continúa con la siguiente lección de tu ruta.' }}</p>
+                <div class="progress-caption"><span>Tu progreso</span><strong>{{ progress(item) | number:'1.0-0' }}%</strong></div>
+                <div class="progress-track" role="progressbar" [attr.aria-valuenow]="progress(item)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progreso de ' + item.course.titulo"><span [style.width.%]="progress(item)"></span></div>
+                <a class="course-action" [routerLink]="['/courses', item.course.id]">{{ progress(item) >= 100 ? 'Repasar curso' : progress(item) > 0 ? 'Continuar aprendiendo' : 'Empezar curso' }} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</section>
+

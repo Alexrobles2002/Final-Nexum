@@ -1,0 +1,85 @@
+@if (!abierto()) {
+  <button class="launcher" type="button" (click)="abrir()">✦ NEXUM AI</button>
+} @else {
+  <section class="chat" [class.expanded]="ampliado()" aria-label="Asistente NEXUM AI">
+    <header><span class="mark">✦</span><div class="brand"><strong>NEXUM AI</strong><small>Tu asistente académico</small></div>
+      <button class="history-toggle" type="button" (click)="historialAbierto.set(!historialAbierto()); cargarHistorial()" [attr.aria-expanded]="historialAbierto()" aria-label="Historial" title="Historial">☰</button>
+      <button type="button" (click)="ampliado.set(!ampliado())" [attr.aria-label]="ampliado() ? 'Restaurar tamaño' : 'Ampliar'" [title]="ampliado() ? 'Restaurar tamaño' : 'Ampliar'">{{ ampliado() ? '↙' : '↗' }}</button>
+      <button type="button" (click)="abierto.set(false)" aria-label="Minimizar" title="Minimizar">−</button>
+      <button type="button" (click)="cerrar()" aria-label="Cerrar" title="Cerrar">×</button>
+    </header>
+    <div class="workspace" [class.history-open]="historialAbierto()">
+      <aside class="history" aria-label="Historial de conversaciones">
+        <div class="history-head"><strong>Historial</strong><button type="button" (click)="cargarHistorial()" [disabled]="cargandoHistorial() || gestionando()" title="Actualizar historial" aria-label="Actualizar historial">↻</button></div>
+        <button class="new-chat" type="button" (click)="nuevo()" [disabled]="ocupado()">＋ Nuevo chat</button>
+        @if (errorHistorial()) { <p class="error" role="alert">{{ errorHistorial() }}</p> }
+        @if (cargandoHistorial()) { <small>Cargando historial…</small> }
+        @if (!historial().length && !cargandoHistorial()) { <p class="notice">Aún no tienes conversaciones guardadas.</p> }
+        <div class="history-list">
+          @for (g of grupos(); track g.etiqueta) {
+            <h3>{{ g.etiqueta }}</h3>
+            @for (c of g.items; track c.id) {
+              <div class="history-item" [class.selected]="conversacionId() === c.id">
+                <button class="conversation" type="button" (click)="seleccionar(c)" [disabled]="ocupado()" [title]="c.titulo">{{ c.titulo }}</button>
+                <button class="more" type="button" (click)="menuId.set(menuId() === c.id ? null : c.id)" [disabled]="ocupado()" [attr.aria-label]="'Opciones de ' + c.titulo">⋯</button>
+              </div>
+              @if (menuId() === c.id) { <div class="history-menu"><button type="button" (click)="editar(c)" [disabled]="ocupado()">Renombrar</button><button class="danger" type="button" (click)="pedirEliminar(c)" [disabled]="ocupado()">Eliminar</button></div> }
+              @if (editarId() === c.id) { <div class="history-dialog"><label [attr.for]="'title-' + c.id">Nuevo título</label><input [id]="'title-' + c.id" [(ngModel)]="tituloEdicion" maxlength="150" [disabled]="gestionando()"><div><button type="button" (click)="confirmarRenombrado()" [disabled]="ocupado() || cargandoHistorial() || !tituloEdicion.trim()">Guardar</button><button type="button" (click)="editarId.set(null)" [disabled]="gestionando()">Cancelar</button></div></div> }
+              @if (eliminarId() === c.id) { <div class="history-dialog"><p>¿Eliminar esta conversación? No se devolverán los tokens consumidos.</p><div><button class="danger" type="button" (click)="confirmarEliminar()" [disabled]="ocupado() || cargandoHistorial()">Eliminar</button><button type="button" (click)="eliminarId.set(null)" [disabled]="gestionando()">Cancelar</button></div></div> }
+            }
+          }
+        </div>
+      </aside>
+      <div class="chat-main">
+    <div class="status">
+      @if (estado(); as e) {
+        @if (e.suscripcionId) {
+        <div class="balance"><span>Tokens disponibles</span><strong class="notranslate" translate="no" [textContent]="saldoTexto()"></strong></div>
+        <div class="track" role="progressbar" aria-label="Tokens disponibles" [attr.aria-valuenow]="porcentaje()"><div [style.width.%]="porcentaje()"></div></div>
+        }
+        @if (!e.puedeUsarIa) { <p class="notice">{{ e.estado === 'VENCIDA' ? 'Tu suscripción ha vencido.' : e.estado === 'TOKENS_AGOTADOS' ? 'Has agotado tus tokens.' : 'Necesitas una suscripción activa a NEXUM AI.' }}</p> }
+      }
+      <div class="actions"><button type="button" (click)="nuevo()" [disabled]="ocupado()">＋ Nuevo chat</button></div>
+      @if (cargando()) { <small>Consultando suscripción…</small> }
+    </div>
+    <div class="feed" #feed role="log" aria-live="polite">
+      @if (cargandoMensajes()) { <p class="thinking">Recuperando conversación…</p> } @else if (!mensajes().length && estado() && !estado()?.puedeUsarIa && !cargando()) {
+        <div class="plan-invite">
+          <span class="plan-mark" aria-hidden="true">✦</span>
+          <h2>{{ estado()?.estado === 'VENCIDA' ? 'Renueva tu suscripción' : estado()?.estado === 'TOKENS_AGOTADOS' ? 'Has agotado tus tokens' : 'Desbloquea NEXUM AI' }}</h2>
+          <p>{{ estado()?.estado === 'TOKENS_AGOTADOS' ? 'Podrás renovar cuando termine tu periodo actual.' : 'Para utilizar NEXUM AI, necesitas adquirir una suscripción activa.' }}</p>
+          <div class="plan-card"><strong>NEXUM AI</strong><div class="plan-price">S/ 22.99 <small>/ 30 días</small></div>
+            <ul><li>100,000 tokens por periodo</li><li>Asistente académico inteligente</li><li>Historial de conversaciones</li><li>Renovación manual</li></ul>
+            @if (estado()?.estado !== 'TOKENS_AGOTADOS') {
+              <button class="plan-cta" type="button" (click)="adquirirPlan()" [disabled]="abriendoPlan()">{{ abriendoPlan() ? 'Abriendo pasarela…' : estado()?.estado === 'VENCIDA' ? 'Renovar NEXUM AI →' : 'Adquirir NEXUM AI →' }}</button>
+            }
+            @if (errorPlan()) { <p role="alert">{{ errorPlan() }}</p> }
+            <small>Pago simulado · Sin cargos bancarios reales</small>
+          </div>
+        </div>
+      } @else if (!mensajes().length) {
+        <div class="welcome"><span>✦</span><h2>¿Qué aprenderemos hoy?</h2><p>Resuelve tus dudas y desarrolla nuevas habilidades.</p>
+          @for (s of ['Explícame un concepto de programación', 'Ayúdame a estudiar una lección', 'Propón un ejercicio práctico']; track s) { <button type="button" (click)="pregunta = s" [disabled]="!estado()?.puedeUsarIa || ocupado()">{{ s }}</button> }
+        </div>
+      }
+      @for (m of mensajes(); track m.id) {
+        <article class="message" [class.mine]="m.rol === 'usuario'"><small>{{ m.rol === 'usuario' ? 'Tú' : 'NEXUM AI' }}</small>@if (m.rol === 'asistente') {
+          <div class="ai-markdown notranslate" translate="no" [innerHTML]="respuestasHtml().get(m.id)" (click)="copiarBloque($event)"></div>
+          <button type="button" class="ai-copy-response" (click)="copiarRespuesta(m)">{{ copiadoId() === m.id ? '✓ Copiado' : '⧉ Copiar respuesta' }}</button>
+        } @else { <div>{{ m.contenido }}</div> }@if (m.tokensConsumidos) { <small>{{ m.tokensConsumidos | number }} tokens</small> }</article>
+      }
+      @if (enviando()) { <p class="thinking">✦ NEXUM AI está pensando…</p> }
+    </div>
+    @if (errorCopia()) { <p class="error" role="alert">{{ errorCopia() }}</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (estado()?.puedeUsarIa) {
+    <form (ngSubmit)="enviar()"><textarea name="pregunta" [(ngModel)]="pregunta" rows="2" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta" [disabled]="!estado()?.puedeUsarIa || ocupado() || cargando()"></textarea><button type="submit" [disabled]="!pregunta.trim() || cargandoHistorial() || !estado()?.puedeUsarIa || ocupado() || cargando()" aria-label="Enviar pregunta">➤</button></form>
+    } @else if (mensajes().length && estado() && estado()?.estado !== 'TOKENS_AGOTADOS') {
+      <button class="plan-cta plan-bottom" type="button" (click)="adquirirPlan()" [disabled]="abriendoPlan()">{{ abriendoPlan() ? 'Abriendo pasarela…' : 'Adquirir o renovar NEXUM AI →' }}</button>
+      @if (errorPlan()) { <p class="error" role="alert">{{ errorPlan() }}</p> }
+    }
+    <footer>NEXUM AI · Powered by Gemini</footer>
+      </div>
+    </div>
+  </section>
+}

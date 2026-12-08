@@ -1,0 +1,8 @@
+{
+  "repositorio_referencia": "https://github.com/yemm04/Nexum-web",
+  "commit_backend": "a29e30134603db1dedff4adb9ecbe905dfb2ee0a",
+  "frontend_base": "frontend anterior propio con mejoras de colores y animaciones",
+  "sql_original_sha256": "a17b430845f2432de7f848965dd608d287ab29eae50835c47dc879e09dad272e",
+  "sin_git": true,
+  "bd_importada": false
+}
